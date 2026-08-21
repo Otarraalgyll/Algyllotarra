@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Love Test 💗</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="intro" class="screen active">
+      <div class="cat">🐱</div>
+      <div class="hearts">♡ ♥ ♡</div>
+      <h1>Let's take a<br><span>Love Test</span> 💗</h1>
+      <p>Send this Love Test to someone special.</p>
+      <button class="primary" onclick="showQR()">Scan Me 💕</button>
+    </section>
+
+    <section id="qr" class="screen">
+      <div class="hearts">💗 💕 💗</div>
+      <h1>Scan Me 📱</h1>
+      <p>Scan this QR code with your phone to open the Love Test.</p>
+
+      <div class="qr-card">
+        <img id="qrImage" alt="Love Test QR Code">
+      </div>
+
+      <p class="url-label" id="urlLabel"></p>
+      <p class="note">
+        For someone else's phone to open it, this website must be hosted online.
+      </p>
+
+      <button class="primary" onclick="startTest()">Open Love Test 💞</button>
+      <button class="secondary" onclick="showScreen('intro')">← Back</button>
+    </section>
+
+    <section id="love" class="screen">
+      <div class="top-icons">💞</div>
+      <div class="plane">💌</div>
+      <h2>How much do you<br>love me?</h2>
+      <div id="loveValue">50%</div>
+
+      <div class="meter-wrap">
+        <div class="meter">
+          <div class="meter-center">love<br><small>♡</small></div>
+          <div class="needle" id="needle"></div>
+        </div>
+      </div>
+
+      <input id="loveSlider" type="range" min="0" max="100" value="50"
+             oninput="updateLove(this.value)">
+      <button class="primary" onclick="nextQuestion()">Continue 💗</button>
+    </section>
+
+    <section id="questions" class="screen">
+      <div class="progress"><span id="progressBar"></span></div>
+      <div class="question-count" id="questionCount">Question 1 of 3</div>
+      <div class="question-card">
+        <div class="question-icon">💗</div>
+        <h2 id="questionText"></h2>
+        <div id="answers" class="answers"></div>
+      </div>
+    </section>
+
+    <section id="result" class="screen">
+      <div class="confetti">✨ 💕 ✨ 💗 ✨</div>
+      <h1>You passed the<br><span>love test!</span> 🎉</h1>
+      <p>Your surprise is waiting for you</p>
+      <div class="gift" onclick="openGift()">🎁</div>
+      <p id="giftHint">Tap the gift 🎀</p>
+      <div id="surprise" class="surprise hidden">
+        <div class="score" id="finalScore">100%</div>
+        <h2>You're my favorite person! 💖</h2>
+        <p>Thank you for taking the Love Test. You passed with flying hearts! 🥰</p>
+        <button class="secondary" onclick="restart()">Take Again ↻</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- QRCode.js creates the QR code in the browser. -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
